@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import { initDummyData } from './utils/storage';
 import { LanguageProvider } from './contexts/LanguageContext';
-import MobileFrame from './components/MobileFrame';
 import LoginScreen from './screens/LoginScreen';
 import OTPScreen from './screens/OTPScreen';
 import PINScreen from './screens/PINScreen';
@@ -72,76 +71,74 @@ function App() {
   const renderScreen = () => {
     const props = { onNavigate: navigate, onBack: goBack };
     switch (currentScreen) {
-      case 'login':           return <LoginScreen onNavigate={navigate} />;
-      case 'otp':             return <OTPScreen {...props} />;
-      case 'pin':             return <PINScreen {...props} />;
-      case 'dashboard':       return <DashboardScreen onNavigate={navigate} />;
+      case 'login': return <LoginScreen onNavigate={navigate} />;
+      case 'otp': return <OTPScreen {...props} />;
+      case 'pin': return <PINScreen {...props} />;
+      case 'dashboard': return <DashboardScreen onNavigate={navigate} />;
       // Household
-      case 'household':       return <HouseholdScreen {...props} />;
+      case 'household': return <HouseholdScreen {...props} />;
       // Maternal Health
-      case 'ec':              return <ECRegistrationScreen {...props} />;
-      case 'pregnant':        return <PregnantWomanScreen {...props} />;
-      case 'anc':             return <ANCScreen {...props} />;
-      case 'delivery':        return <DeliveryScreen {...props} />;
-      case 'hbpnc':           return <HBPNCScreen {...props} />;
+      case 'ec': return <ECRegistrationScreen {...props} />;
+      case 'pregnant': return <PregnantWomanScreen {...props} />;
+      case 'anc': return <ANCScreen {...props} />;
+      case 'delivery': return <DeliveryScreen {...props} />;
+      case 'hbpnc': return <HBPNCScreen {...props} />;
       // Child Health
-      case 'child':           return <ChildRegistrationScreen {...props} />;
-      case 'vaccination':     return <VaccinationScreen {...props} />;
-      case 'hbnc':            return <HBNCScreen {...props} />;
-      case 'hbyc':            return <HBYCScreen {...props} />;
-      case 'hbncreport':      return <HBNCReportScreen {...props} />;
+      case 'child': return <ChildRegistrationScreen {...props} />;
+      case 'vaccination': return <VaccinationScreen {...props} />;
+      case 'hbnc': return <HBNCScreen {...props} />;
+      case 'hbyc': return <HBYCScreen {...props} />;
+      case 'hbncreport': return <HBNCReportScreen {...props} />;
       // Family Planning
-      case 'fpcounseling':    return <FPCounselingScreen {...props} />;
-      case 'fpservices':      return <FPServicesScreen {...props} />;
+      case 'fpcounseling': return <FPCounselingScreen {...props} />;
+      case 'fpservices': return <FPServicesScreen {...props} />;
       // Adolescent
-      case 'adolescent':      return <AdolescentRegistrationScreen {...props} />;
-      case 'adolescentscreen':return <AdolescentScreeningScreen {...props} />;
+      case 'adolescent': return <AdolescentRegistrationScreen {...props} />;
+      case 'adolescentscreen': return <AdolescentScreeningScreen {...props} />;
       // Communicable Diseases
-      case 'tbscreening':     return <TBScreeningScreen {...props} />;
-      case 'surveillance':    return <SurveillanceScreen {...props} />;
-      case 'tb':              return <TBScreen {...props} />;
+      case 'tbscreening': return <TBScreeningScreen {...props} />;
+      case 'surveillance': return <SurveillanceScreen {...props} />;
+      case 'tb': return <TBScreen {...props} />;
       // NCDs
-      case 'hypertension':    return <HypertensionScreen {...props} />;
-      case 'diabetes':        return <DiabetesScreen {...props} />;
-      case 'oralscreening':   return <OralScreeningScreen {...props} />;
-      case 'breastcervical':  return <BreastCervicalScreen {...props} />;
-      case 'cbac':            return <CBACScreen {...props} />;
-      case 'ncd':             return <NCDScreen {...props} />;
+      case 'hypertension': return <HypertensionScreen {...props} />;
+      case 'diabetes': return <DiabetesScreen {...props} />;
+      case 'oralscreening': return <OralScreeningScreen {...props} />;
+      case 'breastcervical': return <BreastCervicalScreen {...props} />;
+      case 'cbac': return <CBACScreen {...props} />;
+      case 'ncd': return <NCDScreen {...props} />;
       // Geriatric
-      case 'geriatricreg':    return <GeriatricRegistrationScreen {...props} />;
+      case 'geriatricreg': return <GeriatricRegistrationScreen {...props} />;
       case 'geriatricscreen': return <GeriatricScreeningScreen {...props} />;
       // Palliative
-      case 'palliativereg':   return <PalliativeRegistrationScreen {...props} />;
-      case 'palliativeplan':  return <PalliativeCarePlanScreen {...props} />;
+      case 'palliativereg': return <PalliativeRegistrationScreen {...props} />;
+      case 'palliativeplan': return <PalliativeCarePlanScreen {...props} />;
       // Mental Health
-      case 'mentalhealth':    return <MentalHealthScreen {...props} />;
-      case 'counseling':      return <CounselingSessionScreen {...props} />;
+      case 'mentalhealth': return <MentalHealthScreen {...props} />;
+      case 'counseling': return <CounselingSessionScreen {...props} />;
       // Oral Health
-      case 'oraleducation':   return <OralHealthEducationScreen {...props} />;
+      case 'oraleducation': return <OralHealthEducationScreen {...props} />;
       // ENT
-      case 'ent':             return <ENTScreeningScreen {...props} />;
+      case 'ent': return <ENTScreeningScreen {...props} />;
       // Emergency
-      case 'emergency':       return <EmergencyReportingScreen {...props} />;
-      case 'firstaid':        return <FirstAidGuidanceScreen {...props} />;
+      case 'emergency': return <EmergencyReportingScreen {...props} />;
+      case 'firstaid': return <FirstAidGuidanceScreen {...props} />;
       // VHSND
-      case 'vhsnd':           return <VHSNDScreen {...props} />;
+      case 'vhsnd': return <VHSNDScreen {...props} />;
       // Reports & Sync
-      case 'sync':            return <SyncScreen {...props} />;
-      case 'reports':         return <ReportsScreen {...props} />;
+      case 'sync': return <SyncScreen {...props} />;
+      case 'reports': return <ReportsScreen {...props} />;
       // Profile
-      case 'profile':         return <ProfileScreen {...props} />;
+      case 'profile': return <ProfileScreen {...props} />;
       // ABDM & EMR
-      case 'abdm':            return <ABDMScreen {...props} />;
-      case 'emr':             return <EMRScreen {...props} />;
-      default:                return <DashboardScreen onNavigate={navigate} />;
+      case 'abdm': return <ABDMScreen {...props} />;
+      case 'emr': return <EMRScreen {...props} />;
+      default: return <DashboardScreen onNavigate={navigate} />;
     }
   };
 
   return (
     <LanguageProvider>
-      <div className="mobile-frame-wrapper">
-        <MobileFrame>{renderScreen()}</MobileFrame>
-      </div>
+      {renderScreen()}
     </LanguageProvider>
   );
 }
